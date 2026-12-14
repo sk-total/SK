@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SK매직 렌탈 가입자 안내 | 2026년 12월 기준</title>
+<meta name="description" content="SK매직 렌탈 가입자를 위한 한눈 요약. 상품과 약정 조건을 고르면 반값 기간과 그 이후 월 납부액, 약정 총액이 바로 나옵니다.">
+<style>
+:root{
+  --ground:#F1F3F6; --surface:#FFFFFF; --ink:#14263C; --muted:#5B6B7E; --line:#DDE3EB;
+  --navy:#1E3A5F; --navy-soft:#E8EDF4; --red:#C8233C; --red-soft:#FBECEE;
+  --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  --radius:14px;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 1.05rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0;word-break:keep-all}
+h2{font-size:clamp(1.35rem,2.6vw,1.85rem)}
+p{margin:0;max-width:66ch;text-wrap:pretty}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:rgba(241,243,246,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;height:58px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand .mark{font-weight:800;letter-spacing:-.02em}
+.brand .dot{width:5px;height:5px;border-radius:50%;background:var(--red)}
+.brand .sub{color:var(--muted);font-size:.92rem;font-weight:600}
+.asof{margin-left:auto;font-size:.83rem;font-weight:700;color:var(--muted);white-space:nowrap}
+@media(max-width:520px){.asof{display:none}}
+
+/* hero */
+.hero{padding:clamp(28px,6vw,54px) 0 clamp(18px,3vw,26px)}
+.hero h1{font-size:clamp(1.85rem,4.3vw,2.85rem);line-height:1.16;letter-spacing:-.035em;max-width:24ch;word-break:keep-all}
+.hero p{margin-top:14px;color:var(--muted);max-width:52ch}
+@media(prefers-reduced-motion:no-preference){
+  .rv{animation:rv .8s var(--ease) backwards;animation-delay:calc(var(--i,0)*90ms)}
+  @keyframes rv{from{opacity:0;transform:translateY(14px)}}
+}
+
+/* layout */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 408px;gap:26px;align-items:start;padding-bottom:10px}
+@media(max-width:880px){.grid{grid-template-columns:1fr;gap:18px}}
+section.block{margin-top:clamp(34px,5vw,58px)}
+section.block > h2{margin-bottom:6px}
+.lead{color:var(--muted);margin-bottom:18px;max-width:60ch}
+
+/* product picker */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chips button{min-height:44px;padding:9px 15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:999px;font:inherit;font-size:.94rem;font-weight:600;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+@media(max-width:420px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pcard{min-width:0;display:flex;flex-direction:column;gap:4px;padding:12px 12px 14px;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);text-align:left;font:inherit;cursor:pointer;color:inherit;transition:border-color .2s,box-shadow .2s}
+.pcard img{width:100%;height:104px;object-fit:contain;margin-bottom:8px;padding:2px 0}
+.pcard .nm{font-weight:700;font-size:.93rem;line-height:1.35;word-break:keep-all;text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard .md{font-size:.76rem;color:var(--muted);letter-spacing:.01em;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .pr{margin-top:auto;padding-top:4px;font-size:.88rem;font-weight:700;color:var(--navy)}
+.pcard .pr small{font-weight:600;color:var(--muted)}
+.pcard[aria-pressed="true"]{border-color:var(--navy);box-shadow:0 0 0 2px rgba(30,58,95,.16)}
+
+/* condition segments */
+.field{margin-top:20px}
+.field:first-child{margin-top:0}
+.field h3{font-size:.83rem;font-weight:700;color:var(--muted);letter-spacing:.02em;margin-bottom:9px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:9px 15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:var(--radius);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg button:disabled{color:#9AA6B4;border-style:dashed;cursor:not-allowed;background:#F7F8FA}
+
+/* summary */
+.summary{position:sticky;top:74px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;box-shadow:0 1px 2px rgba(20,38,60,.05)}
+@media(max-width:880px){.summary{position:static}}
+.summary .label{font-size:.82rem;font-weight:700;color:var(--muted)}
+.summary .sel{font-size:.9rem;font-weight:700;margin-top:2px}
+.amount{display:flex;align-items:baseline;gap:4px;margin:6px 0 10px;color:var(--red);
+  font-size:clamp(2.35rem,6.6vw,3.05rem);font-weight:800;letter-spacing:-.035em;line-height:1;
+  font-variant-numeric:tabular-nums}
+.amount .unit{font-size:1.05rem;font-weight:700;color:var(--ink);letter-spacing:0}
+.amount.changed{animation:pop .4s var(--ease)}
+@keyframes pop{from{opacity:.35;transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.amount.changed{animation:none}}
+.badge{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:var(--red-soft);
+  color:#96203A;font-size:.82rem;font-weight:700}
+.badge.off{background:var(--navy-soft);color:var(--navy)}
+.rows{margin-top:16px}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:.95rem}
+.rows div span{color:var(--muted)}
+.rows div b{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
+.flow{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
+.fr{display:grid;grid-template-columns:78px minmax(0,1fr) 92px;align-items:center;gap:10px;padding:7px 0}
+.fr .fl{font-size:.82rem;font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.fr .track{height:9px;background:#EAEEF3;border-radius:5px;overflow:hidden}
+.fr .track i{display:block;height:100%;border-radius:5px;background:var(--navy);transition:width .45s var(--ease),background .3s}
+.fr.promo .track i{background:var(--red)}
+.fr.free .track i{background:repeating-linear-gradient(45deg,#C9D3E0,#C9D3E0 3px,#E6EBF1 3px,#E6EBF1 6px)}
+.fr.now .fl{color:var(--red)}
+.fr b{text-align:right;font-size:.92rem;font-weight:700;font-variant-numeric:tabular-nums}
+.note{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.83rem;color:var(--muted);line-height:1.55}
+.note b{color:var(--ink);font-weight:700}
+
+/* benefits */
+.benefit{display:grid;grid-template-columns:1fr;gap:14px;margin-top:6px}
+@media(max-width:880px){.benefit{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.panel h3{font-size:1.05rem;margin-bottom:4px}
+.panel .sub{font-size:.88rem;color:var(--muted);margin-bottom:16px}
+.panel label{display:block;font-size:.83rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+.panel select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  font:inherit;font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:14px}
+.cardout{font-size:.95rem;line-height:1.7}
+.cardout b{font-variant-numeric:tabular-nums}
+.cardout .big{font-size:1.6rem;font-weight:800;letter-spacing:-.02em;color:var(--red);font-variant-numeric:tabular-nums}
+.hint{font-size:.82rem;color:var(--muted);margin-top:10px}
+.internet{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;
+  background:var(--navy);color:#fff;border-color:var(--navy)}
+.internet h3{color:#fff}
+.internet .sub{color:#C9D5E4;margin-bottom:0}
+.internet .claim{text-align:right}
+.internet p{color:#E4EBF3;font-size:.92rem;max-width:34ch}
+.internet .k{font-size:clamp(1.35rem,2.6vw,1.75rem);font-weight:800;letter-spacing:-.025em;margin:0 0 4px;color:#fff}
+@media(max-width:560px){.internet{grid-template-columns:1fr}.internet .claim{text-align:left}}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:20px 26px;margin-top:8px}
+@media(min-width:900px){.facts{grid-template-columns:repeat(3,1fr)}}
+.fact{border-top:1px solid var(--line);padding-top:14px}
+.fact h3{font-size:.95rem;margin-bottom:5px}
+.fact p{font-size:.92rem;color:var(--muted);line-height:1.65}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:8px;counter-reset:s}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.step::before{counter-increment:s;content:counter(s);display:inline-flex;align-items:center;justify-content:center;
+  width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:.85rem;font-weight:800;margin-bottom:9px}
+.step h3{font-size:.98rem;margin-bottom:4px}
+.step p{font-size:.88rem;color:var(--muted);line-height:1.6}
+
+/* faq */
+.faq{margin-top:8px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:2px 0}
+details summary{cursor:pointer;list-style:none;padding:15px 30px 15px 0;font-weight:700;font-size:.98rem;position:relative}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"";position:absolute;right:6px;top:23px;width:8px;height:8px;border-right:2px solid var(--muted);
+  border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{padding:0 0 18px;font-size:.94rem;color:var(--muted);line-height:1.7;max-width:72ch;white-space:pre-line}
+
+/* footer */
+footer{margin-top:clamp(40px,6vw,70px);padding:28px 0 46px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+footer p{max-width:70ch;line-height:1.7}
+.contact{display:flex;flex-wrap:wrap;gap:18px 24px;justify-content:space-between;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;margin-bottom:18px}
+.contact .stamp{margin:0;font-size:1.02rem;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.contact .tel{display:inline-block;margin-top:2px;font-size:1.55rem;font-weight:800;letter-spacing:-.02em;
+  color:var(--red);text-decoration:none;font-variant-numeric:tabular-nums}
+.contact .tel:hover,.contact .tel:focus-visible{text-decoration:underline}
+.contact .hours{margin-top:4px;font-size:.84rem;color:var(--muted)}
+.cta{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:var(--radius);
+  background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:.95rem;letter-spacing:-.01em}
+.cta:hover,.cta:focus-visible{background:#162F4E}
+.printbtn{display:inline-flex;align-items:center;gap:8px;margin-top:18px;min-height:44px;padding:10px 16px;border:1px solid var(--line);
+  border-radius:var(--radius);background:var(--surface);color:var(--ink);font:inherit;font-size:.9rem;font-weight:700;cursor:pointer}
+
+/* mobile bar */
+.mbar{display:none}
+@media(max-width:880px){
+  .mbar{display:flex;align-items:center;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:25;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);
+    border-top:1px solid var(--line);backdrop-filter:blur(10px)}
+  .mbar .t{font-size:.78rem;font-weight:700;color:var(--muted);line-height:1.25}
+  .mbar .v{font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:var(--red);font-variant-numeric:tabular-nums;line-height:1.2}
+  .mbar a{margin-left:auto;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:var(--radius);
+    background:var(--navy);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem}
+  body{padding-bottom:74px}
+}
+
+.cardtable{display:none}
+.ptable{display:none;width:100%;border-collapse:collapse;margin-top:10px}
+.ptable th,.ptable td{text-align:left;font-size:.86rem;padding:5px 8px;border-bottom:1px solid var(--line)}
+.ptable th{color:var(--muted);font-weight:700}
+.ptable td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cardtable dt{font-weight:700;font-size:.9rem;margin-top:8px}
+.cardtable dd{margin:2px 0 0;font-size:.86rem;color:var(--muted)}
+
+@media print{
+  @page{size:A4;margin:15mm 13mm}
+  body{background:#fff;padding:0;font-size:10.8pt}
+  .top,.mbar,.chips,.printbtn,.hero .lead{display:none}
+  .summary{position:static;order:-1;break-after:avoid}
+  .grid{display:flex;flex-direction:column;gap:14px}
+  .products{display:none}
+  .ptable{display:table}
+  .panel label, .panel select, .cardout{display:none}
+  .benefit{display:block}
+  .panel{break-inside:auto;margin-bottom:10px}
+  .internet{display:block}
+  .internet .claim{text-align:left;margin-top:8px}
+  .facts{display:block}
+  .fact{margin-bottom:12px;break-inside:avoid}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .amount.changed{animation:none!important}
+  .cardtable{display:block}
+  section.block{margin-top:18pt}
+  details p{color:#333}
+  details summary::after{display:none}
+  details summary{padding:9px 0}
+  details p{padding-bottom:10px}
+  footer{margin-top:12pt;padding:12pt 0 0}
+  .contact{break-inside:avoid;margin-bottom:10pt}
+  .cta{background:none;color:var(--ink);border:1px solid #BBB;min-height:0;padding:6px 12px}
+  details{border-color:#DDD}
+  .summary,.step,.pcard{break-inside:avoid}
+  .cardtable dt{break-after:avoid}
+  h1,h2,h3{break-after:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .rv{animation:none}
+}
+</style>
+</head>
+<body id="top">
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark">SK매직</span><span class="dot" aria-hidden="true"></span><span class="sub">렌탈 가입자 안내</span>
+    </a>
+    <span class="asof">2026년 12월 기준</span>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <h1 class="rv" style="--i:0">매달 얼마를, 언제까지 내는지<br>한 장으로 확인하세요</h1>
+      <p class="rv" style="--i:1">상품과 조건을 고르면 반값 기간, 그 이후 월 납부액, 약정 기간 총액이 한 번에 정리됩니다. 아래 순서대로 보시면 됩니다.</p>
+    </div>
+
+    <div class="grid">
+      <div>
+        <section aria-labelledby="h-product">
+          <h2 id="h-product">1. 상품 선택</h2>
+          <p class="lead">가입하실 상품을 고르세요.</p>
+          <div class="chips" id="chips" role="group" aria-label="상품 분류"></div>
+          <div class="products" id="products"></div>
+          <table class="ptable" id="ptable">
+            <thead><tr><th>분류</th><th>상품</th><th>모델</th><th class="n">최저 월 요금</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </section>
+
+        <section class="block" aria-labelledby="h-cond">
+          <h2 id="h-cond">2. 조건 선택</h2>
+          <p class="lead">같은 상품도 약정기간과 관리 방식에 따라 월 납부액이 달라집니다.</p>
+          <div class="field">
+            <h3 id="lbl-cust">가입 유형</h3>
+            <div class="seg" id="seg-cust" role="group" aria-labelledby="lbl-cust"></div>
+          </div>
+          <div class="field">
+            <h3 id="lbl-term">약정기간</h3>
+            <div class="seg" id="seg-term" role="group" aria-labelledby="lbl-term"></div>
+          </div>
+          <div class="field">
+            <h3 id="lbl-care">관리 방식</h3>
+            <div class="seg" id="seg-care" role="group" aria-labelledby="lbl-care"></div>
+          </div>
+        </section>
+
+        <section class="block" aria-labelledby="h-benefit">
+          <h2 id="h-benefit">3. 함께 받을 수 있는 혜택</h2>
+          <p class="lead">카드를 바꾸면 매달 나가는 금액이 더 줄어듭니다. 반값 할인과 중복 적용됩니다.</p>
+          <div class="benefit">
+            <div class="panel">
+              <h3>제휴카드 자동이체</h3>
+              <p class="sub">전월 카드 이용실적이 기준을 넘으면 그달 렌탈료에서 할인됩니다.</p>
+              <label for="cardName">카드 선택</label>
+              <select id="cardName"></select>
+              <label for="cardTier">전월 실적</label>
+              <select id="cardTier"></select>
+              <div class="cardout" id="cardOut"></div>
+              <div class="cardtable" id="cardTable"></div>
+              <p class="hint">카드사 조건에 따라 다르며, 할인은 그달 렌탈료까지만 적용됩니다. 제휴카드 등록은 결제일 3일 이전에 끝내야 합니다.</p>
+            </div>
+            <div class="panel internet">
+              <div>
+                <h3>인터넷과 함께 가입</h3>
+                <p class="sub">같은 주소에서 인터넷을 함께 쓰시면</p>
+              </div>
+              <div class="claim">
+                <p class="k">신규출동비 면제</p>
+                <p>렌탈 상품을 추가로 가입할 때 드는 인터넷 신규 출동 비용이 면제됩니다.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="summary" aria-labelledby="h-sum">
+        <p class="label" id="h-sum">월 납부액 · 1개월차</p>
+        <p class="sel" id="selName">MEGA ICE 얼음정수기</p>
+        <p class="amount"><span id="amount">26,450</span><span class="unit">원</span></p>
+        <p><span class="badge" id="badge">6개월 반값 적용</span></p>
+        <p class="label" style="margin-top:16px">약정 기간 납부 흐름</p>
+        <div class="flow" id="flow"></div>
+        <div class="rows">
+          <div><span>약정 총 납부액</span><b id="r-total">3,018,400원</b></div>
+          <div><span>프로모션 혜택</span><b id="r-saved">215,600원</b></div>
+        </div>
+        <p class="note" id="specLine">색상 · 크기 · 무게</p>
+        <p class="note" id="termNote" hidden></p>
+      </aside>
+    </div>
+
+    <section class="block" aria-labelledby="h-care">
+      <h2 id="h-care">4. 꼭 알아두세요</h2>
+      <p class="lead">가입 전에 확인하시면 나중에 놀랄 일이 없습니다.</p>
+      <div class="facts" id="facts"></div>
+    </section>
+
+    <section class="block" aria-labelledby="h-flow">
+      <h2 id="h-flow">5. 가입 후 진행 순서</h2>
+      <p class="lead">청약이 끝나면 심사와 설치 일정이 이어집니다.</p>
+      <div class="steps">
+        <div class="step"><h3>청약 완료</h3><p>상품과 조건을 확정하고 청약을 넣습니다.</p></div>
+        <div class="step"><h3>모바일 심사</h3><p>카카오톡(없으면 문자)으로 개인정보 동의 링크가 옵니다. 받은 뒤 2시간 안에 마쳐 주세요.</p></div>
+        <div class="step"><h3>설치 접수</h3><p>심사가 끝나면 설치 단계로 넘어갑니다.</p></div>
+        <div class="step"><h3>일정 조율</h3><p>설치 기사님이 전화로 방문 날짜와 시간을 정합니다.</p></div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-faq">
+      <h2 id="h-faq">6. 자주 묻는 질문</h2>
+      <p class="lead">가입자가 가장 많이 묻는 것들만 모았습니다.</p>
+      <div class="faq" id="faq"></div>
+    </section>
+
+    <footer>
+      <div class="contact">
+        <div>
+          <p class="stamp">SK브로드밴드 고양북부지점 · 전봉근 팀장</p>
+          <a class="tel" href="tel:01058452242">010-5845-2242</a>
+          <p class="hours">평일 09:00~18:00 상담</p>
+        </div>
+        <a class="cta" href="https://sk-total.github.io/SK/#consulting" target="_blank" rel="noopener">상담 예약 · 10초 견적 신청</a>
+      </div>
+      <p>요금과 프로모션은 <b>2026년 12월</b> 기준이며, 카드·약정 조건과 재고에 따라 달라질 수 있습니다. 계약 전 최종 금액과 조건을 다시 확인해 주세요. 이 안내는 가입자 안내용으로, 상품권·판매 인센티브 등 내부 정산 정보는 담지 않았습니다. 계약·A/S 문의는 SK인텔릭스 고객센터로도 가능합니다.</p>
+      <button class="printbtn" id="printBtn" type="button">인쇄하거나 PDF로 저장</button>
+    </footer>
+  </div>
+</main>
+
+<div class="mbar">
+  <div>
+    <div class="t" id="mT">월 납부액 · 1개월차</div>
+    <div class="v" id="mV">26,450원</div>
+  </div>
+  <a href="tel:01058452242">전화 상담</a>
+</div>
+
+<script>
+const D = {"p":[{"c":"WPUIAC506","n":"MEGA ICE 얼음정수기","m":"WPUIAC506","g":"얼음정수기","col":"내추럴 화이트, 뉴트럴 실버","sz":"240x505x492","wt":"17.5kg","img":"data:image/webp;base64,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"},{"c":"WPUIAC606","n":"MEGA ICE 얼음정수기 mini","m":"WPUIAC606","g":"얼음정수기","col":"내추럴 화이트, 오트밀 베이지, 애쉬 블루","sz":"195x435x435","wt":"14.4kg","img":"data:image/webp;base64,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"},{"c":"WPUIAC425","n":"원코크 플러스 얼음물 냉온정 얼음정수기","m":"WPUIAC425","g":"얼음정수기","col":"내추럴 화이트, 뉴트럴 실버","sz":"245x515x482","wt":"16.5kg","img":"data:image/webp;base64,UklGRpwFAABXRUJQVlA4IJAFAABQKQCdASqYACMBPm00lkikIqKhIbGraIANiWludcCOaKN2pQ4DZdDCDSm43uXsh4A7q9jAxPVEKW5PQnFmC0tBcIlaHPCWjnNgrwbxA9AROSwM3njwq5pEWls/AxGoeOh/rEclffYzQjLd1NPrU/j9KsYTmzc9qdLpoXAgxdoQCgXGMWCB7CzMP1/Jws5bVXUIgvIqMLlnRCNL+/0+KzhPLeSlXgwZTnYWhufsOxXyMdY7y5R3r9vhBTAzFAzkonn4EVuEZWFNVQQzGQ2c+E+SsjNUPjvdKrVVnUdhH2ugzzHhchjxfUktnwIpb+15qP6CQ31SwQjdr2vJ5Yo7DBlFI68VM/bEuBmVHxwsG2ej+SAiO4IubrmfdMKwzBL0ePA9iDkzk2aDrYfJwsxOXxGf01XhKLeHzCahL9TbjkyauoUZVb1VXLVotCJCl5ILbJHRcoAA/v7CXJ1Y1yaiNMSeh1NMfYV+OqJtPp0mPODL4hyJ0XHbUMDmUyMtcVFrWZ8oB/zwbSiueLgcQWGGgZ2cAQm1/DOpJNPz5FUerKR4fAd61tyl6QhxPy+X7Sf4/K8P6KcpOT8RYNDHKcy0xIOg+MVyVFLAEkrNAWEkmjeqwgnOfVtNNxjwd+EudrArKJhHQfLKHmV4z0/vaFwqsb0U7s69qQptdxEqULi1qiLZUGXu0P1BHLFIIIBxJMF+FKq6lim2bCJOdj/XczWSrze2U9lyggJDHHFACycAYr4KS7pKhoY1PYSHgtmFKuAtbHYgKJMn939ZHWYxXxN3sz6lQdJ2p1SJUXv8OCxqoVixu/7O+t56bPml5QUelgsZEpqtHf9ZSzdHiHL4dD8dDxoHq/F2wtY2ngGO0SvPepWpawA9CKyA78eBh+b4v26gz78miwBdhLTUZysuBrIC7jb+1CUycQ7/3ifkdWOQJw4EdoUIcXh+GeutTYloTqAZCXx9zIw+czwgYfhpzIx2MtQJiEZUUM7AOcgmVrp44++VPsdns+fgxfJ1uj+6H+vf40I7ZCGv5VAPYpJil3wAQAMLDcOGH7/xXwAjhfjuBVTv8l5h3RkpBMUQPY7PihWZ3tOJoOoP3qhEokZJS6YnVmav+V+06859WgaPhYukUqV8EUwD1UjXaee13gPy6zWYsBNWZI919fUT6Br8DSjWCjXAe9hzpD4sjO7Dh738VrZCPYhe1+zCErcEh7MyfLZRB8YL7PpeGGdq17vAIRxTdEuqbYhC+HKPjdZ+YMbc0uuFDMq5Rmg4zwIRxKEb1UdUp6FNNrDJm0ttgYYiD9rjh8N7nzLcuDc0o1Nik5d451qroy6XMow1eka2V+vkNbcFIz9seyTIXBVQi8PQFS0QKufquqNnj36Rphk441Hu7MkW8lEkB/2LCywXLilaji6/oS/i0lvUliXoont/n1vfjExjPnQl0wFQ73S4/AZfTxPczGf1tYFF6Et/Vxd/NPDbacTk8lO4EM6SkFuqgzRCTx36+KMgQrv9S5v9Cznkw1d3NvZpLWUMEDtzKmzxjDwC0r7JrGgLefCRBEctJ7JNCvDZRc325uehwWWxVxUR5W1KW8t3kEdLMmoh2N1mPn9W7yxKYFFMW/TzeebGJO5A9BF1NEVTXdQntX50HH4CUJCHV103AwKKx1ULmKbxWLY22m2X0cHW4zRb7rqYw1/n8xqfZfZmphWy1x8AC+KJVXs0CtntMRdAgqdwAY9mXvNObSfAARCg1kAW9CCI8lkhtH+zXFIPTwP4Qn5yVbktMWp0HhP6UBpfXMKMKHdrZ/jCcfaKD+0DZBUEqYmSwdMtUVJY0pc02XyUsNofTkzrFngl3RWiAC0NmILyvw76lCpPNWeMAMMEQIvXjzdRDrmGGC3pUb7X9UxTWtuwnaNAAAAAAA=="},{"c":"WPUMAC306","n":"투워터 정수기","m":"WPUMAC306","g":"직수정수기","col":"화이트","sz":"170x480x360","wt":"12kg","img":"data:image/webp;base64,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"},{"c":"WPUJAC115","n":"초소형 플러스 직수 정수기","m":"WPUJAC115","g":"직수정수기","col":"내추럴 화이트, 뉴트럴 실버","sz":"164x395x345","wt":"10.6kg","img":"data:image/webp;base64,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"},{"c":"WPUIC110FR","n":"FS직수 얼음 정수기 프리스탠딩","m":"WPUIC110FR","g":"얼음정수기","col":"실버","sz":"400x590x1400","wt":"53kg","img":"data:image/webp;base64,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"},{"c":"WPUTDC114/WPUTDF114","n":"뉴슬림 플러스 냉온정 정수기 (나노필터)","m":"WPUTDC114/WPUTDF114","g":"냉온정 정수기","col":"내추럴 화이트","sz":"255x542x500","wt":"14.2kg","img":"data:image/webp;base64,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"},{"c":"WPUTDC104/WPUTDF104","n":"뉴슬림 플러스 냉온정 정수기 (UF필터)","m":"WPUTDC104/WPUTDF104","g":"냉온정 정수기","col":"내추럴 화이트","sz":"255x542x500","wt":"14.2kg","img":"data:image/webp;base64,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"},{"c":"WPUB700FR","n":"뉴그랜드 정수기","m":"WPUB700FR","g":"냉온정 정수기","col":"내추럴 화이트","sz":"255x520x1162","wt":"23.8kg","img":"data:image/webp;base64,UklGRjADAABXRUJQVlA4ICQDAAAQHACdASpgACQBPm0ylUgkIqIjpbM6YIANiWkHIr15EN/KFJFsIWBCOgoiGF2GITNKBaAqt9Kmfo5dHNcf7f2e/4tu+HmhnYBPM9hr92MoAS1nvbYczwN6/ICiP/yxv43LI4FCiSGWhiYZgp/PS9WV/YyTLog/cZ0VPqziQ4sax2jPe7p2YkZ8jScegHyz5j8JvaZWo99lXPC5nt1lfi0WfAFLT6Ou9ezxKYX4tWj842L9z9Abtu+bV5VPcBvMxsEEowg8Mjz89/omYoNXmwzU3WYxy1Tp5mE+gzFzXJEtBB2hBuyLB6LmgAD++88BWBHJ4Y9WFxYAh9oxZe5BNRH9W6LYaSh3/+iJ3IJMr43vOdjFDJhRzpsGS4iqRbbKdU7T5uc2TVXiAfQhkdtGcr41QgjZ406TONkme6QrYK44GPeTlPLdD7RAVAiMNUI/qV3WaiM+eNgh8RPuasnAeSdkB9gFSp0JfLydzf/UrNT1iQz6So7wW4ayAcsfJF4IfkN6ufXOd4ew5+4soSz79Sl/DnPum91ccNsxst94kfnvesObDKfkDklT+g3INCGpo2NpPPW4hF1Z/dDJFA0idT/d2EC2n0Gy5R+ZtvGLgx0kV62ZYh79PWxQFOZTSgOlj7IMW7KP/uWqju9ffJD3heLb219ZqWGofTPkb9KXdJ3hbBXU381s91aLlMP5u86M1X0m4Xd2kMeomxOV8JWPM808lF/63ywWAgYBbF4rclaFm0/XkL4lYTlo4IOAAE6bapNB0Ovpqu5hEEein6VKSf6m4edjyvqnrqHSwk9PBs0yOhS5WHtWQQu/ULT5fjisRwReAVqleHex8TeIIeW2K0LeQ8H0BKbK7cEUBVRuRUWFKb3O6zrXEfCoVzBDMVLhzC65xKYLb4IptPZwcXMV3ZxqNyFcF8wSnkbPDx6ATT9ShFWSAKP2fQW4Mkk8H/uyQ9e4KH3NQ4XuFxrC3sm+SBRL/gGFkzrMPGUs0hZ0mroggFiMaO2N7e9wOlRhIW7WLt2nw4FtdYm6gyWgs7H1atc1nICY7wpX3E8nUCMoPOpgAAAAAAA="},{"c":"ACL16C1/ACL16C2","n":"올클린 디아트 공기청정기 16평형","m":"ACL16C1/ACL16C2","g":"공기청정기","col":"오트밀 베이지, 다크그린","sz":"306x323x750","wt":"12.5kg","img":"data:image/webp;base64,UklGRgIIAABXRUJQVlA4IPYHAABwMwCdASqjACQBPm0uk0WkJSIhMlN64KANiWltv8YXfhNaqf/5+gIpnj/AP+l0ffLznvUWBdsuN3MNpXjJFcWaQ9x2T6jsjz/H+MP9B/z3lFe05/p+bT97Bf6z8Ab8gCEYUSyuMkM1cFQzY1yeWusd2m4Xbxcq7rRWDFC5nr5XQXPWMREWWnBqxvZuQVGR1/TgbEFDnvWt9RAhiyxppZFPFGf8nVycgWpPtx7MMqy8j1LbLK2LMt8qahVie4H/46xCSfxz7ggFPJ3MGSWODG6JqWDzZRjAbpUVARnqubB2Nwpv7WgjZ/iAt7CUtg6cayxe9zAitUrzCP8tRLqTIfrJnZNAIA4ts5dQdmZ2zU9ouFYQPVBJS8qc7E9dXCD5PLJYFDJJAtkrLD4j1oJGe0OMdM+XSWD9i9YK7JxOJq1ZXCF4stOw8AI19PXXQquOm6Sqb2Vj+p4U9LIjvbiCEszE5ZLTbSChbAwLG6phcBCZTElaKHRkyHimCFD/HXNYVusrD7fKKPmJSmwhcHuhED2cbt4PyXn8gEwsPO317D43oMsvigAA/v8FVj7A8JurV9dI21Z9d47LCeVERmMTlkKdfIHkJ2JPYepk/OvCn2ZJD99Is2IT39Q61VR/r39PW8BT7gasbdE6RhtWpG03CSiFaxioBpYq0TEc1QzS2cfHNy3j47volJpUOl3SXc9FF79IeL8GjQQxWvb/Lp4P1CwkprTXEvlo0JOJf/VAmBDZtoHlMNajk298e/9gJuA/+mHvQHfuX8hWJkUcxuci3gOiUOE5MMGOrHclGNtowZJyqLCc5GPw8v66FoiNo5TSOD9WClQHUO6aPCzoUtTqUHNOeBWB1eSgc73ZTmSgm16EAVxGXXNlU+icU1WcTTdEM7OZ67/dkMpaYBDQ5KoHOfBWxfWULAWzb8xWcA9H//PGti0Uz9s6lP9GWJi4croiMsS6C7pJ3C1ITYrVETy5oH5ePPOiJWZXmcFWr2/4yRnADsXj3UxvhgSlwIUGyzVeQHWob+KhulxKo5gcN3W82shjbvJw8jyw17eihUSZ6eqV2Ib39Cjjx+hjYS4TsHCu8umaE9hVS6tBJme+S6YbOUWpHgq0nnxpR8/uB70PD5TFrncu1YRASNoPb6BSe9eUnpH+Oi8U+lCEZzO2tSYiTVnZl2xkqbK67i6Cnj+Lq6oscdCv4+7vtwbHzoh/3QOaIkqVvvKxFcES+tOSZ5t5gVzpwc6VXn1UygLDitWIDg7sUfQ2dHrT3TLcUUKEUYRP3vIFptYb4X2A1oLrFQ3VFEt0qDIeitQyCBzh+AlDKbAPoRtnE1LvEcb22mOAYxVFkZH88KdgXtmeU2Iev5t5YnXlpEHxbw0FtZHi904oKegtK/4wZ2In7NNttmHFxWIziUHUgpqqfMUnbz40cXGbAiZG6E18khXXz3H0emDSEwvrewb4J2WHqtZoqIRhBNgics/LfY6X3NL8HaT5+1q3NwXnI+364h8Ni/F/sbNCb3x0X/+XUDc3nlNYt3jWWBLjols+Diy+TkXYdDgvGAFqcL2JcqT5A4Fco8i96YKnC1CwriXhWscfyxNAYAkYclP/R9UT3lEcps8V4QzY9YvysyF3LEGx8tYkTcLM5Cz7PLxjSJJdigDyYSBdxlkD71N0RP59kws8+vfEQK8sqA41DWU37kyC9RD+vYiHRbepeim5sx68Lp8SxvAIBsdFd8eoifriXcYrATRvb/xbBfSMhUtpc660X1H8t/tX+z6v3WGsqpdz/MBXjFYZS4cC92D6KSdaGZ8EQg4sgBw+NupfZqvwM2KQU6xID8UVZxH/wynD8f9FPWeyqKFOGYmjjuAQUKnay5uc+fH4YahVxbapW87Zja+mkbaZ+tu5ehXauH6zFrx9fmUfy0eCUfyts0o/lbGgtMBGc0/zaaClH+9xeOAUMdTYWVQL3bklt/oUbu8+1j9GKQIBYlOKBuk+2e5vk0YcYo6XgKQjNAhCpwieQRaf8BWr+Oxl+Hh0mJGmO6OYGuGqE3R161B3PC0IlW/Yj5+/Ym7cxI+AaFxqEai8+EV8quCOjbnAObZHcRJk0nU2MxbFM/u9BqCvz7HWsoQgRGwnVh4Y7BEItEhyBwyPXQgBZurwXnUF483U5pSVK0/s0YEAJXgFk3U2i4Nkjvqz8Rv9w+BstPk8kjKjTWqtogZzKj7ibrlHZIo8sGaf2b5/7T6LIMVbE2+v/W0fo26HNT8cpAuU13qYH1UQC19ucBLjbLAHGfsW0dYzvcnp5nF34t9BF/NtyTbt3/hZChZ1i072af3DsrI0HzrNcd1PTNJcUSR5rudcuyJuZuWNfBnziBf4Ahack0EJfA6wqHWhP68AZ6a0th44nmHhb0r07GLxieU7/DxN2zs5CRJlbYiAjGpQ8pw6Qpzg7MvXXjwLF3lgZ3xrNsNaMaxP/OV7V6tmA9Kxi8/GMnNl83pyO6BEUMlmDIhJEQwQVhIeNtYmPoooRcMD6vqQv767ZOjq/S7FGULL7AB2Fdp/AlqNv2O1K6dkm1DgMZXt/JxcX674047sq1HpiMOmIr/9K79oRPTXyA9C4Xn/dN0Y/JconEoVEdM5MuVQ+EQbB8EnFjHydG0klj5UOBlXPOj32Ue6VlTQdZY4YPd7kWGXjn/RiZp3RNGygyPiRhpzVYiAXEDs/9WRk4WPj/RysID5a/oQHGmWrJ6OAAAA"},{"c":"ACL22C1/ACL22C2","n":"올클린 디아트 공기청정기 22평형","m":"ACL22C1/ACL22C2","g":"공기청정기","col":"오트밀 베이지, 다크그린","sz":"306x323x850","wt":"13.5kg","img":"data:image/webp;base64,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"},{"c":"BID060NB16","n":"풀스텐 베이직 비데","m":"BID060NB16","g":"비데","col":"화이트","sz":"453x528x95","wt":"3.3kg","img":"data:image/webp;base64,UklGRiYDAABXRUJQVlA4IBoDAAAQKwCdASr/ACUBPm0ylkikIqIhI1OpcIANiWluvYSuLfGMGIAl5ikA9uPWxqXPJbw4cOHDhw4cJ075ek4zijB4e5UhQIAmM7T1AA8LJOTtxbIcbJRbE5+ABO8UewcEIXYu75xQ0IGU+lheSFIVVgNlE51/GbnLgAV15WoNLjv+gJ1NRqpQd2XguyYCeuDDtZuG/qavQMOEFrXixTTuMC0qLFkJVQpzwKXMHT5oEH34RRBoAfSbge3aF3swH27/xuYmFSLVUhGoN5MRjoJZsp4F+EOcjZrTjS2AC7h9IndUyua15krsPTWFNlABS6r0aR7rQL44d/lQG2vAAFKG4FGZJaccBUtoXvt8j/ZfjBmhRcZ7UiZW39IoSUhJaZeEl0Rtlt189emqoge/19UpqzdJ367yk6GLpNp8HdJnnLFIn5U1tt4AOzlZpCGefe6i816K8MblKo06wD7d/51BbKqSAAD++yLGoc0Y2xyCUPRnW06UpsAPSiqA+yn/axCsXwaV+AYyY0TZhIbRkrmYxYNhGMc6cT+5KIGfRIbwGBfAjCwg6GMARsqTqdyegpbw9swsFpw4OSKW3rpY2/K3L7YgKwqQcow8Ydo3auggW3/6fw8jnnoY1eZogrCVgTN7zYp9FQwlaznJyT//giGRTNJ90CaxV9I6zZ3gW4Fb2FrsmpSanXQO+/v7aioPip2d8nqfafphu0GTTRYN56giVCrZDVshvhKt0OUy8VCvc3BK11wo6WbczxpAwYc8AWEBea5e9vkWyYDE+jhAUqaHsWEkXoWwwh5GKin2w1kYl2cjyiAdwdFz3xrKlwshy2uYh2SCQeABGbJotKJP8W0Bi9qqtTlcVQcDH1O9+XCIpwdHiZbUKEAHp5w/yRMIpR26YbAQRYXzm0tFH2Wm0uw3+uCQCqlyUWdwXPM0CJ7ciOtBv2LgKHomLju/4XgkyP5Ye+27SGxOm2ODrTRBb3pRwMbt/5M8prCxPf5eZAP1hIMFQnT23kY58YPGA3DufKakA3sAW6jWMOp1MRpuRZlX4JHsd4eRfmAUPvAAAA=="},{"c":"BIDF17DR43","n":"풀스텐 스파 비데","m":"BIDF17DR43","g":"비데","col":"화이트","sz":"485x530x144","wt":"4.8kg","img":"data:image/webp;base64,UklGRoQDAABXRUJQVlA4IHgDAAAQLgCdASr4AAwBPm00l0ikIqIhJDQpmIANiWlu8ov9j7ci960bQiAsAWMc/qbXg8axtupmrQWJzoEVO4SJSJKfh2h6QfrZ0F4Aa1xKpuUTVV9iaqw2WyzlLa8OPBdvlZmJWtC2VoDwTv8MYKMiXD1m+ZZqfduJHBHq0SaR9xLGcny9nwLfxm6xFtwJfyuuw2NQQoqHWgTe7JsImMMEYa9Ls+koQC4TijRVN+igvdosGQiyoITn9rLZeJVALeUn4HM1vwCKwZRMH+jQzK78vmmMe+fybddBvAmPFyREWmNOuOAf6nprx+qAbgirijRW5Fw1y8XzCnDQcS4LV/unlPXZs2AuEdznbHd9bg8eJNxT9tQWwUCpyLFcDlczpul1bkUu2Bkbzxv4Z2GBAwhfDls/ZalHI4DULuo3jonCWEBkA9d4EvLDjHrtYTnKh2E1qMkrijJYDbVSBlZk6OM/2wXCszxnpyOArgyEHBC8GbB1xJyc55coxHFBgAD+/kQKZfIeCD2uJgYZ5G3fQ4JmtU/4NJhTd5TjSEr3B60H/Ss6X9KVgj08gtndn5/h+ax3ILe9fXm1ktVRsI+WpX0/2rzhuaGJJ2jdfiVQVSA4VuTIxwxl1EfDb+722d4S8TvzJVq0TrkzsYZIF2jjhEzKJQMmMMTy2nwiVu0zoryFw54Y8pjEkq89sQVcl9a7kjzND+s9MpVbg7To+QvOYE5qZ4lftv1wHyuTKF3ShykQgobsQULZxUDBEc2n4maBUrIDA71gnssQO/m8+7MZ6kBWmyB9LStVlDPZHemMWcb8sAZ0UCpB1ZcabntMPsmdJSWrD4o9Cp+IWm1TEcyI4oZ4TpUf2Mbta963INPFTKVkMb6urH3wLog2D1PpmZvd/CJPgfCq20OZZztdSpB/ImdBObnUdZN1VNE2imjZBC0ctlIBBUzUqYVhn154B0zs9AEJ2eaTIvi+WWhab+zg8NQkmHRMLDlBJvPx7szxKDxywHi6csZQrybyqe7spAOTjnBCLzHytz/pYmeQVd9GYtqfgSeJdL5ofgSvPLupc2AtYMybHPlqPjiIIddAHYAJkM/IdiIZNDSDHa54R1iQoTLSucB+W5rhtJiDkCDHJxKoWs9m6YuCQQzHKwityIrCeYNCAVAJW8nwOrQuPDGN4YVo0SO5qlsm49QAAAA="}],"price":[["WPUIAC506","신규","72개월","방문관리(4개월)",52900,""],["WPUIAC506","신규","60개월","방문관리(4개월)",53900,""],["WPUIAC506","신규","36개월","방문관리(4개월)",56900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUIAC506","신규","72개월","셀프관리(6개월)",51900,""],["WPUIAC506","신규","60개월","셀프관리(6개월)",52900,""],["WPUIAC506","신규","36개월","셀프관리(6개월)",55900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUIAC606","신규","72개월","방문관리(4개월)",44900,""],["WPUIAC606","신규","60개월","방문관리(4개월)",45900,""],["WPUIAC606","신규","36개월","방문관리(4개월)",48900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUIAC606","신규","72개월","셀프관리(6개월)",43900,""],["WPUIAC606","신규","60개월","셀프관리(6개월)",44900,""],["WPUIAC606","신규","36개월","셀프관리(6개월)",47900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUIAC425","신규","72개월","방문관리(4개월)",48900,""],["WPUIAC425","신규","60개월","방문관리(4개월)",50400,""],["WPUIAC425","신규","36개월","방문관리(4개월)",55900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUIAC425","신규","72개월","셀프관리(6개월)",47900,""],["WPUIAC425","신규","60개월","셀프관리(6개월)",49400,""],["WPUIAC425","신규","36개월","셀프관리(6개월)",54900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUMAC306","신규","72개월","방문관리(4개월)",38900,""],["WPUMAC306","신규","60개월","방문관리(4개월)",40900,""],["WPUMAC306","신규","36개월","방문관리(4개월)",44900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUMAC306","신규","72개월","셀프관리(12개월)",35900,""],["WPUMAC306","신규","60개월","셀프관리(12개월)",37900,""],["WPUMAC306","신규","36개월","셀프관리(12개월)",41900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUJAC115","신규","72개월","방문관리(4개월)",33900,""],["WPUJAC115","신규","60개월","방문관리(4개월)",35400,""],["WPUJAC115","신규","36개월","방문관리(4개월)",40900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUJAC115","신규","72개월","셀프관리(12개월)",30900,""],["WPUJAC115","신규","60개월","셀프관리(12개월)",32400,""],["WPUJAC115","신규","36개월","셀프관리(12개월)",37900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUIC110FR","신규","60개월","방문관리(4개월)",54900,""],["WPUIC110FR","신규","36개월","방문관리(4개월)",64900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUB700FR","신규","72개월","방문관리(4개월)",26900,""],["WPUB700FR","신규","60개월","방문관리(4개월)",27900,""],["WPUB700FR","신규","36개월","방문관리(4개월)",31900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUTDC114/WPUTDF114","신규","72개월","방문관리(4개월)",21900,""],["WPUTDC114/WPUTDF114","신규","60개월","방문관리(4개월)",22900,""],["WPUTDC114/WPUTDF114","신규","36개월","방문관리(4개월)",26900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUTDC104/WPUTDF104","신규","72개월","방문관리(4개월)",18900,""],["WPUTDC104/WPUTDF104","신규","60개월","방문관리(4개월)",19900,""],["WPUTDC104/WPUTDF104","신규","36개월","방문관리(4개월)",23900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["ACL16C1/ACL16C2","신규","72개월","방문관리(4개월)",26900,""],["ACL16C1/ACL16C2","신규","60개월","방문관리(4개월)",28900,""],["ACL16C1/ACL16C2","신규","36개월","방문관리(4개월)",36900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["ACL16C1/ACL16C2","신규","72개월","셀프관리(12개월)",23900,""],["ACL16C1/ACL16C2","신규","60개월","셀프관리(12개월)",25900,""],["ACL16C1/ACL16C2","신규","36개월","셀프관리(12개월)",33900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["ACL22C1/ACL22C2","신규","72개월","방문관리(4개월)",28900,""],["ACL22C1/ACL22C2","신규","60개월","방문관리(4개월)",30900,""],["ACL22C1/ACL22C2","신규","36개월","방문관리(4개월)",38900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["ACL22C1/ACL22C2","신규","72개월","셀프관리(12개월)",25900,""],["ACL22C1/ACL22C2","신규","60개월","셀프관리(12개월)",27900,""],["ACL22C1/ACL22C2","신규","36개월","셀프관리(12개월)",35900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["BID060NB16","신규","60개월","방문관리(12개월)",14900,""],["BID060NB16","신규","36개월","방문관리(4개월)",17900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["BID060NB16","신규","72개월","방문관리(12개월)",13900,""],["BIDF17DR43","신규","72개월","방문관리(12개월)",14900,""],["BIDF17DR43","신규","60개월","방문관리(12개월)",15900,""],["BIDF17DR43","신규","36개월","셀프관리(12개월)",18900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUIAC506","타사보상","72개월","방문관리(4개월)",45000,""],["WPUIAC506","타사보상","60개월","방문관리(4개월)",46000,""],["WPUIAC506","타사보상","36개월","방문관리(4개월)",48500,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUIAC506","타사보상","72개월","셀프관리(6개월)",44000,""],["WPUIAC506","타사보상","60개월","셀프관리(6개월)",45000,""],["WPUIAC506","타사보상","36개월","셀프관리(6개월)",47500,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUIAC606","타사보상","72개월","방문관리(4개월)",38900,""],["WPUIAC606","타사보상","60개월","방문관리(4개월)",39900,""],["WPUIAC606","타사보상","36개월","방문관리(4개월)",42900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUIAC606","타사보상","72개월","셀프관리(6개월)",37900,""],["WPUIAC606","타사보상","60개월","셀프관리(6개월)",38900,""],["WPUIAC606","타사보상","36개월","셀프관리(6개월)",41900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUIAC425","타사보상","72개월","방문관리(4개월)",41000,""],["WPUIAC425","타사보상","60개월","방문관리(4개월)",42500,""],["WPUIAC425","타사보상","36개월","방문관리(4개월)",47500,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUIAC425","타사보상","72개월","셀프관리(6개월)",40000,""],["WPUIAC425","타사보상","60개월","셀프관리(6개월)",41500,""],["WPUIAC425","타사보상","36개월","셀프관리(6개월)",46500,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUMAC306","타사보상","72개월","방문관리(4개월)",35900,""],["WPUMAC306","타사보상","60개월","방문관리(4개월)",37900,""],["WPUMAC306","타사보상","36개월","방문관리(4개월)",41900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUMAC306","타사보상","72개월","셀프관리(12개월)",32900,""],["WPUMAC306","타사보상","60개월","셀프관리(12개월)",34900,""],["WPUMAC306","타사보상","36개월","셀프관리(12개월)",38900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUJAC115","타사보상","72개월","방문관리(4개월)",30400,""],["WPUJAC115","타사보상","60개월","방문관리(4개월)",31900,""],["WPUJAC115","타사보상","36개월","방문관리(4개월)",35900,"36개월 약정은 3년 사용 후 해지 시 반납 필수, 5년 사용 시 고객 소유입니다."],["WPUJAC115","타사보상","72개월","셀프관리(12개월)",27400,""],["WPUJAC115","타사보상","60개월","셀프관리(12개월)",28900,""],["WPUJAC115","타사보상","36개월","셀프관리(12개월)",32900,""],["ACL16C1/ACL16C2","타사보상","72개월","방문관리(4개월)",24900,""],["ACL16C1/ACL16C2","타사보상","60개월","방문관리(4개월)",26900,""],["ACL16C1/ACL16C2","타사보상","72개월","셀프관리(12개월)",21900,""],["ACL16C1/ACL16C2","타사보상","60개월","셀프관리(12개월)",23900,""],["ACL22C1/ACL22C2","타사보상","72개월","방문관리(4개월)",26900,""],["ACL22C1/ACL22C2","타사보상","60개월","방문관리(4개월)",28900,""],["ACL22C1/ACL22C2","타사보상","72개월","셀프관리(12개월)",23900,""],["ACL22C1/ACL22C2","타사보상","60개월","셀프관리(12개월)",25900,""],["BID060NB16","타사보상","72개월","방문관리(12개월)",13900,""],["BID060NB16","타사보상","60개월","방문관리(12개월)",14900,""],["BIDF17DR43","타사보상","72개월","방문관리(12개월)",14900,""],["BIDF17DR43","타사보상","60개월","방문관리(12개월)",15900,""]],"promo":[["WPUIAC506","신규","60개월",1,6,50,"6개월 반값"],["WPUIAC506","신규","72개월",1,12,50,"12개월 반값"],["WPUIAC606","신규","60개월",1,6,50,"6개월 반값"],["WPUIAC606","신규","72개월",1,12,50,"12개월 반값"],["WPUIAC425","신규","60개월",1,6,50,"6개월 반값"],["WPUIAC425","신규","72개월",1,12,50,"12개월 반값"],["WPUMAC306","신규","60개월",1,6,50,"6개월 반값"],["WPUMAC306","신규","72개월",1,12,50,"12개월 반값"],["WPUJAC115","신규","60개월",1,6,50,"6개월 반값"],["WPUJAC115","신규","72개월",1,12,50,"12개월 반값"],["ACL16C1/ACL16C2","신규","",1,6,50,"6개월 반값"],["ACL22C1/ACL22C2","신규","",1,6,50,"6개월 반값"],["WPUIAC506","신규","60개월",7,7,100,"7개월차 무료"],["WPUIAC606","신규","60개월",7,7,100,"7개월차 무료"],["WPUIAC425","신규","60개월",7,7,100,"7개월차 무료"],["WPUMAC306","신규","60개월",7,7,100,"7개월차 무료"],["WPUJAC115","신규","60개월",7,7,100,"7개월차 무료"],["WPUB700FR","신규","60개월",7,7,100,"7개월차 무료"],["WPUTDC114/WPUTDF114","신규","60개월",7,7,100,"7개월차 무료"],["WPUTDC104/WPUTDF104","신규","60개월",7,7,100,"7개월차 무료"],["ACL16C1/ACL16C2","신규","60개월",7,7,100,"7개월차 무료"],["ACL22C1/ACL22C2","신규","60개월",7,7,100,"7개월차 무료"],["BID060NB16","신규","60개월",7,7,100,"7개월차 무료"],["BIDF17DR43","신규","60개월",7,7,100,"7개월차 무료"],["WPUJAC115","타사보상","60개월",1,5,50,"5개월 반값"],["WPUJAC115","타사보상","72개월",1,5,50,"5개월 반값"]],"card":[["SK인텔릭스 신한카드",1500000,25000,3000],["SK인텔릭스 신한카드",700000,15000,3000],["SK인텔릭스 신한카드",300000,12000,3000],["KB국민 SK인텔릭스 올림카드",1000000,20000,2000],["KB국민 SK인텔릭스 올림카드",700000,15000,7000],["KB국민 SK인텔릭스 올림카드",300000,11000,11000],["SK인텔릭스 우리카드",1000000,20000,5000],["SK인텔릭스 우리카드",700000,15000,7000],["SK인텔릭스 우리카드",300000,10000,11000],["SK인텔릭스 롯데카드",1600000,24000,3000],["SK인텔릭스 롯데카드",800000,12000,13000],["SK인텔릭스 롯데카드",400000,8000,15000],["SK인텔릭스 삼성카드",1200000,13000,10000],["SK인텔릭스 삼성카드",700000,10000,10000],["SK인텔릭스 삼성카드",300000,7000,10000],["SK인텔릭스 현대카드",1200000,16000,3000],["SK인텔릭스 현대카드",800000,12000,5000],["SK인텔릭스 현대카드",400000,8000,7000],["SK인텔릭스 플러스 하나카드",1500000,25000,""],["SK인텔릭스 플러스 하나카드",1000000,18000,""],["SK인텔릭스 플러스 하나카드",300000,13000,""],["SK인텔릭스 KJ카드",1200000,23000,""],["SK인텔릭스 KJ카드",700000,16000,""],["SK인텔릭스 KJ카드",300000,10000,""]],"facts":[["약정기간과 의무사용기간은 다릅니다","약정기간은 렌탈료를 내는 전체 기간, 의무사용기간은 위약금 없이 해지할 수 없는 최소 기간입니다. 약정이 끝나면 제품 조건에 따라 소유권이 고객에게 넘어옵니다."],["36개월 약정은 반납 조건이 붙습니다","36개월 약정은 3년 사용 후 해지하면 제품을 반납해야 합니다. 5년(60개월)을 채우면 고객 소유가 됩니다."],["등록비·설치비는 면제, 단 해지하면 부과","등록비와 설치비는 면제됩니다. 급수·배수선이 기본 길이를 넘으면 1m당 5,000~8,000원, 벽 타공은 별도입니다. 기존 렌탈 철거비와 이사 시 이전설치비는 고객 부담입니다."],["제휴카드는 실적을 채운 달에만","전월 카드 이용실적이 기준을 넘으면 그달 렌탈료에서 할인되고, 할인은 그달 렌탈료까지만 적용됩니다. 카드 발급은 카드사에 직접 신청합니다."],["명의·납부자는 배우자·직계가족만","명의변경과 자동납부 예금주 변경은 주문 후 SK인텔릭스 고객센터로 접수하면 됩니다. 배우자·직계가족으로만 바꿀 수 있습니다."],["렌탈은 일시불 구매가 되지 않습니다","렌탈 상품은 월 단위로 나누어 내는 구조라 일시불 구매가 불가능합니다. 계약 후 새 제품으로 교체하려면 기존 약정이 끝나야 합니다."]],"faq":[["의무사용기간과 약정기간은 뭐가 다른가요?","의무사용기간은 위약금 없이 해지할 수 없는 최소 기간이고, 약정기간은 렌탈료를 내는 전체 기간입니다.\n약정이 끝나면 제품별 조건에 따라 소유권이 고객에게 넘어옵니다."],["반값 할인은 언제까지 적용되나요?","프로모션에 적힌 개월차에만 적용됩니다. 예를 들어 '1~6개월차 50%'는 첫 6회차 렌탈료만 절반이고, 7개월차부터는 정상 요금입니다.\n위쪽 타임라인이 그대로 청구 흐름입니다."],["첫 렌탈료는 언제 나가나요?","설치한 날이 속한 다음 달 결제일부터 첫 회차가 청구됩니다. 반값 할인도 1회차부터 적용됩니다."],["결제 수단을 나중에 바꿀 수 있나요?","계약 후에도 SK인텔릭스 고객센터나 홈페이지에서 자동이체 계좌·카드를 바꿀 수 있습니다.\n제휴카드는 결제일 3일 이전에 등록을 마쳐야 그달 할인이 적용됩니다."],["제휴카드 할인은 어떻게 받나요?","렌탈료를 제휴카드로 자동이체하고, 전월 카드 이용실적이 기준 구간을 넘으면 그달 렌탈료가 할인됩니다.\n카드는 카드사에 직접 신청하고, 발급되면 SK인텔릭스 고객센터에 전화해 납부 카드 등록을 요청하시면 됩니다."],["반값 할인과 제휴카드 할인은 중복되나요?","중복 적용됩니다. 반값 기간에는 할인된 금액에서 카드 할인이 한 번 더 빠집니다."],["셀프관리와 방문관리는 무엇이 다른가요?","셀프관리는 필터 같은 소모품을 받아 직접 교체하고, 방문관리는 정해진 주기(예: 4개월)마다 담당자가 방문해 점검·교체합니다.\n셀프관리도 상품에 따라 6~12개월에 한 번 방문 점검이 있고, 보통 월 요금이 더 낮습니다."],["쓰다가 고장 나면 수리비를 내야 하나요?","렌탈 기간 중 정상적으로 사용하다 생긴 고장은 무상 수리가 기본입니다.\n고객 과실이나 파손은 유상일 수 있고, 접수 후 기사 진단으로 확정됩니다."],["이사하면 어떻게 하나요?","SK인텔릭스 고객센터로 이전설치를 접수하면 기사 방문 후 비용이 확정됩니다. 이전설치비와 기존 제품 철거비는 고객 부담입니다."],["중간에 해지하면 위약금이 얼마인가요?","의무사용기간 안에 해지하면 남은 기간 렌탈료의 일정 비율이 위약금으로 청구되고, 받은 할인이나 사은품이 환수될 수 있습니다.\n잔여 구독회차 구독료 총액의 10% 등 기준으로 계산하며, 정확한 금액은 해지 시점에 고객센터에서 안내받으실 수 있습니다."],["등록비와 설치비는 면제인가요?","등록비와 설치비는 면제됩니다. 다만 해지하면 부과됩니다.\n급수·배수선이 기본 길이를 넘으면 1m당 5,000~8,000원, 벽 타공 등은 별도 비용입니다."],["요금청구서는 어떻게 받나요?","자동으로 발송되지 않아 따로 요청해야 합니다. 요청하실 때 알림톡, 이메일, 팩스 중에서 고르실 수 있습니다."],["약정이 끝나면 케어 서비스가 끊기나요?","SK매직 멤버십을 신청하면 계약이 끝난 뒤에도 같은 케어 서비스를 받을 수 있습니다.\n1년 단위로 재신청하며, 기존 약정 기간을 포함해 최대 8년까지 이용할 수 있습니다. 멤버십 요금은 렌탈료와 별개입니다."]]};
+
+const won = n => n.toLocaleString('ko-KR');
+const catOf = p => p.g;
+
+/* ---------- state ---------- */
+const st = { code: D.p[0].c, cust: null, term: null, care: null, cat: '전체' };
+
+const rowsFor = (code, cust, term, care) => D.price.filter(r =>
+  r[0] === code && (!cust || r[1] === cust) && (!term || r[2] === term) && (!care || r[3] === care));
+
+const uniq = arr => [...new Set(arr)];
+
+function runsOf(monthsArr) {
+  const out = [];
+  for (const x of monthsArr) {
+    const last = out[out.length - 1];
+    if (last && last.rate === x.rate && last.name === x.name) { last.to = x.m; last.months++; }
+    else out.push({ from: x.m, to: x.m, months: 1, rate: x.rate, name: x.name, amount: x.amount });
+  }
+  return out;
+}
+const monthLabel = r => r.from === r.to ? r.from + '개월차' : r.from + '~' + r.to + '개월';
+
+function normalize() {
+  const base = rowsFor(st.code);
+  st.cust = uniq(base.map(r => r[1])).includes(st.cust) ? st.cust : base[0][1];
+  const terms = uniq(rowsFor(st.code, st.cust).map(r => r[2]));
+  st.term = terms.includes(st.term) ? st.term : (terms.includes('60개월') ? '60개월' : terms[0]);
+  const cares = uniq(rowsFor(st.code, st.cust, st.term).map(r => r[3]));
+  st.care = cares.includes(st.care) ? st.care : (cares.includes('방문관리(4개월)') ? '방문관리(4개월)' : cares[0]);
+}
+
+const curRow = () => rowsFor(st.code, st.cust, st.term, st.care)[0];
+
+function schedule() {
+  const row = curRow();
+  const months = parseInt(st.term, 10);
+  const price = row[4];
+  const promos = D.promo.filter(q => q[0] === st.code && q[1] === st.cust && q[2] === st.term);
+  const monthsArr = [];
+  let total = 0;
+  for (let m = 1; m <= months; m++) {
+    let rate = 0, name = '';
+    for (const q of promos) {
+      if (m >= q[3] && m <= q[4] && q[5] > rate) { rate = q[5]; name = q[6]; }
+    }
+    const amount = Math.round(price * (100 - rate) / 100);
+    monthsArr.push({ m, amount, rate, name });
+    total += amount;
+  }
+  return { months, price, monthsArr, total, saved: months * price - total, row };
+}
+
+/* ---------- renderers ---------- */
+function renderChips() {
+  const el = document.getElementById('chips');
+  el.innerHTML = '';
+  ['전체', ...uniq(D.p.map(catOf))].forEach(c => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = c;
+    b.setAttribute('aria-pressed', String(st.cat === c));
+    b.addEventListener('click', () => { st.cat = c; renderChips(); renderProducts(); });
+    el.appendChild(b);
+  });
+}
+
+function minPrice(p) {
+  const rows = D.price.filter(r => r[0] === p.c);
+  let min = Infinity;
+  for (const r of rows) {
+    const months = parseInt(r[2], 10);
+    const promos = D.promo.filter(q => q[0] === p.c && q[1] === r[1] && q[2] === r[2]);
+    let rate = 0;
+    for (const q of promos) if (q[3] === 1 && q[5] > rate) rate = q[5];
+    min = Math.min(min, Math.round(r[4] * (100 - rate) / 100));
+  }
+  return min;
+}
+
+function renderProducts() {
+  const el = document.getElementById('products');
+  el.innerHTML = '';
+  D.p.filter(p => st.cat === '전체' || catOf(p) === st.cat).forEach(p => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pcard';
+    b.setAttribute('aria-pressed', String(st.code === p.c));
+    b.innerHTML =
+      '<img src="' + p.img + '" alt="' + p.n + ' 제품 사진" loading="lazy" width="320" height="320">' +
+      '<span class="nm">' + p.n + '</span>' +
+      '<span class="md" title="' + p.m + '">' + p.m + '</span>' +
+      '<span class="pr">월 ' + won(minPrice(p)) + '원<small>부터</small></span>';
+    b.addEventListener('click', () => {
+      if (st.code !== p.c) { st.code = p.c; }
+      normalize(); renderProducts(); renderSegs(); renderSummary();
+    });
+    el.appendChild(b);
+  });
+}
+
+function segBtn(parent, label, pressed, disabled, onClick) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = label;
+  b.setAttribute('aria-pressed', String(pressed));
+  if (disabled) b.disabled = true;
+  b.addEventListener('click', onClick);
+  parent.appendChild(b);
+}
+
+function careLabel(c) {
+  const m = c.match(/\((\d+)개월\)/);
+  const base = c.replace(/\(\d+개월\)/, '').trim();
+  return base + ' · ' + (m ? m[1] + '개월마다' : '');
+}
+
+function renderSegs() {
+  const cu = document.getElementById('seg-cust');
+  cu.innerHTML = '';
+  const custs = uniq(rowsFor(st.code).map(r => r[1]));
+  custs.forEach(c => segBtn(cu, c === '신규' ? '신규 가입' : '타사 보상', st.cust === c, false, () => {
+    st.cust = c; normalize(); renderSegs(); renderSummary();
+  }));
+
+  const te = document.getElementById('seg-term');
+  te.innerHTML = '';
+  const terms = uniq(rowsFor(st.code, st.cust).map(r => r[2]));
+  ['36개월', '60개월', '72개월'].forEach(t => {
+    const has = terms.includes(t);
+    segBtn(te, t, st.term === t, !has, () => { st.term = t; normalize(); renderSegs(); renderSummary(); });
+  });
+
+  const ca = document.getElementById('seg-care');
+  ca.innerHTML = '';
+  const cares = uniq(rowsFor(st.code, st.cust, st.term).map(r => r[3]));
+  ['방문관리(4개월)', '방문관리(12개월)', '셀프관리(6개월)', '셀프관리(12개월)'].forEach(c => {
+    const has = cares.includes(c);
+    segBtn(ca, careLabel(c), st.care === c, !has, () => { st.care = c; normalize(); renderSegs(); renderSummary(); });
+  });
+}
+
+function renderSummary() {
+  const s = schedule();
+  const p = D.p.find(x => x.c === st.code);
+  const first = s.monthsArr[0];
+  const rs = runsOf(s.monthsArr);
+  const promos = rs.filter(r => r.rate > 0);
+
+  document.getElementById('selName').textContent = p.n + ' · ' + st.term + ' · ' + careLabel(st.care);
+  const amtEl = document.getElementById('amount');
+  amtEl.textContent = won(first.amount);
+  amtEl.parentNode.classList.remove('changed');
+  void amtEl.offsetWidth;
+  amtEl.parentNode.classList.add('changed');
+
+  const badge = document.getElementById('badge');
+  if (promos.length) {
+    badge.textContent = promos.map(r => monthLabel(r) + ' ' + (r.rate === 100 ? '0원' : r.rate + '% 할인')).join(' + ');
+    badge.className = 'badge';
+  } else {
+    badge.textContent = '프로모션 없음 · 정상 요금';
+    badge.className = 'badge off';
+  }
+
+  const flow = document.getElementById('flow');
+  flow.innerHTML = rs.map(r => {
+    const cls = r.rate === 100 ? 'free' : (r.rate > 0 ? 'promo' : '');
+    const w = Math.max(6, Math.round(r.months / s.months * 100));
+    const now = r.from === 1 ? ' now' : '';
+    return '<div class="fr ' + cls + now + '">' +
+      '<span class="fl">' + monthLabel(r) + '</span>' +
+      '<span class="track"><i style="width:' + w + '%"></i></span>' +
+      '<b>' + won(r.amount) + '원</b></div>';
+  }).join('');
+  flow.setAttribute('role', 'img');
+  flow.setAttribute('aria-label', rs.map(r => monthLabel(r) + ' ' + won(r.amount) + '원').join(', '));
+
+  document.getElementById('r-total').textContent = won(s.total) + '원';
+  document.getElementById('r-saved').textContent = s.saved > 0 ? won(s.saved) + '원' : '없음';
+
+  document.getElementById('specLine').innerHTML =
+    '색상 <b>' + p.col + '</b><br>크기 ' + p.sz.replace(/x/g, ' × ') + ' mm · 무게 ' + p.wt;
+
+  const note = document.getElementById('termNote');
+  if (s.row[5]) { note.hidden = false; note.textContent = s.row[5]; }
+  else { note.hidden = true; }
+
+  document.getElementById('mV').textContent = won(first.amount) + '원';
+  document.getElementById('mT').textContent = '월 납부액 · 1개월차 · ' + st.term;
+  renderCardOut();
+}
+
+/* ---------- card ---------- */
+function fillCards() {
+  const cn = document.getElementById('cardName');
+  cn.innerHTML = '<option value="">선택 안 함</option>' +
+    uniq(D.card.map(c => c[0])).map(n => '<option value="' + n + '">' + n + '</option>').join('');
+  fillTiers();
+  cn.addEventListener('change', fillTiers);
+  document.getElementById('cardTier').addEventListener('change', renderCardOut);
+}
+
+function fillTiers() {
+  const name = document.getElementById('cardName').value;
+  const t = document.getElementById('cardTier');
+  t.innerHTML = '';
+  if (!name) { t.innerHTML = '<option value="">카드를 먼저 선택하세요</option>'; t.disabled = true; renderCardOut(); return; }
+  t.disabled = false;
+  D.card.filter(c => c[0] === name).sort((a, b) => b[1] - a[1]).forEach(c => {
+    const o = document.createElement('option');
+    o.value = String(c[1]);
+    o.textContent = '월 ' + won(c[1]) + '원 이상';
+    t.appendChild(o);
+  });
+  renderCardOut();
+}
+
+function renderCardOut() {
+  const name = document.getElementById('cardName').value;
+  const tier = document.getElementById('cardTier').value;
+  const out = document.getElementById('cardOut');
+  const s = schedule();
+  if (!name || !tier) {
+    out.innerHTML = '<p class="hint" style="margin-top:0">카드와 전월 실적을 고르면 할인 후 금액을 보여드립니다.</p>';
+    return;
+  }
+  const c = D.card.find(x => x[0] === name && String(x[1]) === tier);
+  const disc = c[2] + c[3];
+  const first = s.monthsArr[0].amount;
+  const afterFirst = Math.max(0, first - disc);
+  const afterNormal = Math.max(0, s.price - disc);
+  out.innerHTML =
+    '<p>월 할인 <span class="big">' + won(disc) + '원</span></p>' +
+    '<p style="margin-top:8px">1개월차 ' + won(first) + '원 → <b>' + won(afterFirst) + '원</b></p>' +
+    (s.monthsArr.some(x => x.rate === 0) ? '<p>정상 요금 ' + won(s.price) + '원 → <b>' + won(afterNormal) + '원</b></p>' : '');
+}
+
+/* ---------- static sections ---------- */
+function renderStatic() {
+  document.getElementById('facts').innerHTML = D.facts.map(f =>
+    '<div class="fact"><h3>' + f[0] + '</h3><p>' + f[1] + '</p></div>').join('');
+  document.getElementById('faq').innerHTML = D.faq.map(f =>
+    '<details><summary>' + f[0] + '</summary><p>' + f[1] + '</p></details>').join('');
+  const byCard = {};
+  D.card.forEach(c => { (byCard[c[0]] = byCard[c[0]] || []).push(c); });
+  document.getElementById('cardTable').innerHTML = Object.keys(byCard).map(n => {
+    const rows = byCard[n].sort((a, b) => a[1] - b[1]);
+    return '<dt>' + n + '</dt><dd>' + rows.map(c =>
+      '월 ' + won(c[1]) + '원 이상 → ' + won(c[2] + c[3]) + '원 할인').join(' · ') + '</dd>';
+  }).join('');
+
+  document.querySelector('#ptable tbody').innerHTML = D.p.map(p =>
+    '<tr><td>' + catOf(p) + '</td><td>' + p.n + '</td><td>' + p.m + '</td><td class="n">' +
+    won(minPrice(p)) + '원</td></tr>').join('');
+
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+  window.addEventListener('beforeprint', () =>
+    document.querySelectorAll('details').forEach(d => d.open = true));
+}
+
+/* ---------- boot ---------- */
+normalize();
+renderChips();
+renderProducts();
+renderSegs();
+renderSummary();
+fillCards();
+renderStatic();
+</script>
+</body>
+</html>
