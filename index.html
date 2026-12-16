@@ -5464,7 +5464,20 @@
             <p class="form-note">남겨주신 정보는 상담 안내 목적으로만 사용됩니다.</p>
           </form>
 
-          <iframe id="consultHiddenFrame" name="consultHiddenFrame" title="상담 접수 백업 전송" style="display:none" aria-hidden="true" tabindex="-1"></iframe>
+          <iframe id="consultHiddenFrame" name="consultHiddenFrame" title="상담 접수 전송" style="display:none" aria-hidden="true" tabindex="-1"></iframe>
+
+          <!-- 실제 전송용 폼: 브라우저가 직접 formsubmit.co로 POST하고 응답을 기다리지 않는다 -->
+          <form id="consultPostForm" action="https://formsubmit.co/bongkoreabk2@gmail.com" method="POST" target="consultHiddenFrame" style="display:none" aria-hidden="true" tabindex="-1">
+            <input type="hidden" name="_subject" value="[SK토탈3종] 새 상담 예약 접수" />
+            <input type="hidden" name="_cc" value="bongkoreabk@naver.com" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" value="" autocomplete="off" />
+            <input type="hidden" name="연락처" value="" />
+            <input type="hidden" name="필요상품" value="" />
+            <input type="hidden" name="통화가능시간" value="" />
+            <input type="hidden" name="접수경로" value="SK토탈3종 홍보페이지 상담예약 폼" />
+          </form>
 
           <div class="consult-done" id="consultDone" hidden>
             <div class="done-icon" aria-hidden="true">
@@ -5567,11 +5580,9 @@
       var privacyCheck = document.getElementById('cPrivacy');
       var privacyView = document.getElementById('privacyView');
       var privacyBox = document.getElementById('privacyBox');
-      var fallbackFrame = document.getElementById('consultHiddenFrame');
+      var postForm = document.getElementById('consultPostForm');
 
       var BTN_TEXT = '10초 견적 신청';
-      var AJAX_URL = 'https://formsubmit.co/ajax/bongkoreabk2@gmail.com';
-      var AJAX_TIMEOUT = 6000;
       var sending = false;
 
       privacyView.addEventListener('click', function () {
@@ -5605,84 +5616,12 @@
           function (el) { return el.value; }
         );
 
-        var payload = {
-          '연락처': phone,
-          '필요상품': products.length ? products.join(' / ') : '선택 없음',
-          '통화가능시간': timeSelect.value,
-          '접수경로': 'SK토탈3종 홍보페이지 상담예약 폼',
-          '_subject': '[SK토탈3종] 새 상담 예약 접수',
-          '_cc': 'bongkoreabk@naver.com',
-          '_template': 'table',
-          '_captcha': 'false',
-          '_honey': form.querySelector('input[name="_honey"]').value
-        };
-
-        var body = new URLSearchParams();
-        Object.keys(payload).forEach(function (key) { body.append(key, payload[key]); });
-
         if (sending) return;
         sending = true;
-        submitBtn.disabled = true;
-        submitBtn.textContent = '접수 중...';
 
         var timeValue = timeSelect.value;
-        var controller = ('AbortController' in window) ? new AbortController() : null;
-        var timer = controller ? window.setTimeout(function () { controller.abort(); }, AJAX_TIMEOUT) : null;
-
-        function clearTimer() {
-          if (timer) { window.clearTimeout(timer); timer = null; }
-        }
-
-        /* 폴백: AJAX 응답이 오지 않거나 오류면 숨김 iframe 타깃 네이티브 POST로 1회 더 전송 */
-        function postViaIframe() {
-          if (!fallbackFrame) return false;
-
-          var extras = [];
-          function addHidden(name, value) {
-            var input = document.createElement('input');
-            input.type = 'hidden';
-            input.name = name;
-            input.value = value;
-            form.appendChild(input);
-            extras.push(input);
-          }
-          addHidden('연락처', phone);
-          addHidden('필요상품', products.length ? products.join(' / ') : '선택 없음');
-          addHidden('통화가능시간', timeValue);
-          addHidden('접수경로', 'SK토탈3종 홍보페이지 상담예약 폼(백업 전송)');
-
-          /* 원래 이름(phone·products·time)이 중복 전송되지 않도록 잠시 막는다 */
-          var paused = [];
-          Array.prototype.slice.call(form.elements).forEach(function (el) {
-            if (extras.indexOf(el) !== -1) return;
-            var name = el.name;
-            if (!name || name.charAt(0) === '_' || el.disabled) return;
-            el.disabled = true;
-            paused.push(el);
-          });
-
-          form.setAttribute('target', fallbackFrame.name || 'consultHiddenFrame');
-          try {
-            HTMLFormElement.prototype.submit.call(form);
-          } catch (e) {
-            paused.forEach(function (el) { el.disabled = false; });
-            extras.forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
-            form.removeAttribute('target');
-            return false;
-          }
-
-          /* 전송이 시작되면 폼 상태는 곧바로 원래대로 돌려둔다 */
-          window.setTimeout(function () {
-            paused.forEach(function (el) { el.disabled = false; });
-            extras.forEach(function (el) { if (el.parentNode) el.parentNode.removeChild(el); });
-            form.removeAttribute('target');
-          }, 0);
-
-          return true;
-        }
 
         function showError() {
-          clearTimer();
           sending = false;
           submitBtn.disabled = false;
           submitBtn.textContent = BTN_TEXT;
@@ -5690,36 +5629,38 @@
           errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
-        fetch(AJAX_URL, {
-          method: 'POST',
-          headers: { 'Accept': 'application/json' },
-          body: body,
-          keepalive: true,
-          signal: controller ? controller.signal : undefined
-        })
-          .then(function (res) {
-            return res.json().catch(function () { return {}; }).then(function (data) {
-              return { ok: res.ok, data: data };
-            });
-          })
-          .then(function (result) {
-            clearTimer();
-            if (!(result.ok && String(result.data.success) === 'true')) {
-              throw new Error('submit failed');
-            }
-            showDone(phone, products, timeValue);
-          })
-          .catch(function () {
-            clearTimer();
-            /* AJAX가 느리거나 막혀도 접수를 놓치지 않도록 iframe 백업 전송 후 완료 화면으로 */
-            try {
-              if (postViaIframe()) {
-                showDone(phone, products, timeValue);
-                return;
-              }
-            } catch (e) {}
-            showError();
-          });
+        /* 오프라인처럼 전송 자체가 불가능한 경우만 오류 안내 */
+        if (navigator.onLine === false) {
+          showError();
+          return;
+        }
+
+        /* 한 번의 네이티브 POST만 보낸다.
+           AJAX 응답을 기다리면 formsubmit.co 응답이 느릴 때 '접수 중...'에서 멈추고,
+           타임아웃 후 다시 보내면 메일이 두 번 발송되므로 응답을 기다리지 않는다. */
+        var ok = false;
+        if (postForm) {
+          postForm.elements['연락처'].value = phone;
+          postForm.elements['필요상품'].value = products.length ? products.join(' / ') : '선택 없음';
+          postForm.elements['통화가능시간'].value = timeValue;
+          try {
+            HTMLFormElement.prototype.submit.call(postForm);
+            ok = true;
+          } catch (e) {
+            ok = false;
+          }
+        }
+
+        if (!ok) {
+          showError();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = '접수 중...';
+        window.setTimeout(function () {
+          showDone(phone, products, timeValue);
+        }, 400);
       });
 
       function showDone(phone, products, time) {
